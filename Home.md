@@ -4,7 +4,7 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
 
 **Descripción de las estructuras desarrolladas:**
 
-* **Mpointer**
+**1) MPointer**
 
 El MPointer es una estructura que emula a un puntero convencional con la diferencia de que tiene ciertos atributos como:
 
@@ -20,21 +20,29 @@ Funciona como puntero a una lista de conformada por MPointers.
 Además, este biblioteca "MPointer" permite sobreescribir ciertos operadores como el "=" y el "&", para que actúe como un puntero con un uso mucho más sencillo y natural.
 Contempla los siguientes métodos:
 
-* _MPointer():_ constructor de la clase MPointer
-* _~MPointer():_ destructor de la clase.
-* _MPointer<T> static New():_método que sirve para crear un nuevo objeto MPointer.
-* _void setID(int ID):_recibe un parámetro de tipo entero y toma ese valor para que sea el ID del objeto MPointer.
-* _int getID():_retorna el valor del atributo ID del MPointer.
-* _void set_dato(T dato)_:recibe un parámetro de tipo template y se lo asigna al atributo data.
-* _int get_dato()_:devuelve el valor del atributo data.
-* _T &(operator *()):_método para sobreescribir la función del operador &.
-* _T operator &():_método para sobreescribir la función del operador &.
-* _void operator =(MPointer<T>):_método para sobreescribir la función del operador =.
-* _void operator =(T):_método para sobreescribir la función del operador =.
- 
-* **LinkedList**
+* MPointer():constructor de la clase MPointer
+* ~MPointer():destructor de la clase.
+* MPointer<T> static New():método que sirve para crear un nuevo objeto MPointer.
+* void setID(int ID):recibe un parámetro de tipo entero y toma ese valor para que sea el ID del objeto MPointer.
+* int getID():retorna el valor del atributo ID del MPointer.
+* void set_dato(T dato):recibe un parámetro de tipo template y se lo asigna al atributo data.
+* int get_dato():devuelve el valor del atributo data.
+* T &(operator *()):método para sobreescribir la función del operador &.
+* T operator &():método para sobreescribir la función del operador &.
+* void operator =(MPointer<T>):método para sobreescribir la función del operador =.
+* void operator =(T):método para sobreescribir la función del operador =.
+
+**2) Linked List**
 
 Esta estructura es como su nombre lo indica una lista enlazada, la cual está compuesta por los siguientes atributos:
 
 * _int size:_ representa el tamaño de la lista enlazada.
 * _MPointer<T> *head:_ es un puntero que apunta al inicio de la lista enlazada.
+
+Cuenta con los siguientes métodos:
+
+* LinkedList():constructor de la clase
+* void add(T data):agregar un dato de tipo template a la lista.
+* void remove(int index):remover un elemento de la lista, en el cual, su ID de elemento coincide con el parámetro int que se recibió.
+* T get(int index):retornar el elemento de la lista cuyo ID coincide con el parámetro de tipo int que se recibe.
+

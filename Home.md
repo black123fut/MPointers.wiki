@@ -1,10 +1,45 @@
-**Descripción del problema:**
+> a) Descripción del problema:
 
 El   proyecto   consiste   en   el   diseño   e   implementación   de   un   nuevo   tipo   de   dato   en   C++   denominado   MPointer.  MPointer   es   una   clase   template   (MPointer<T>)   que   encapsula   un   puntero.   Su   labor   consiste   en   crear   una  biblioteca   para   MPointer   que   pueda   ser   utilizada   por   cualquier   programador   para   el   desarrollo   de   una   aplicación en C++.
 
-**Descripción de las estructuras desarrolladas:**
+> b) Planificación y administración del proyecto:
+    b.1) Lista de Features:
+    b.2) Historias de usuario:
+         1) Yo como Administrados quiero implementar clases que encapsulen el uso de punteros en C++
+         2) Yo como Usuario quiero un biblioteca MPointer que pueda ser usada por cualquier programador para                    desarrollar aplicaciones en C++.
+         3) Yo como Usuario quiero que MPointer<T> tenga al menos un atributo de tipo T*
+         4) Yo como Usuario quiero que el programador use la biblioteca de la siguiente manera: MPointer<int> myPtr = MPointer<int>::New();
+         5) Yo como Administrador quiero que al reservar memoria para MPointer, se reserve para almacenar un int.
+         6) Yo como Usuario quiero que el programador almacene el dato utilizando: *myPtr = 5.
+         7) Yo como Usuario quiero que el programador obtenga el valor guardado en myPtr utilizando: int valor = &myPtr;
+         8) Yo como Usuario quiero que el operador = verifique el tipo de los operándos.
+         9) Yo como Usuario quiero que si ambos operandos son MPointer, cope el puntero y el id de MPointer dentro del GC.
+         10) Yo como Usuario quiero que si el operando de la derecha es de tipo distinto a MPointer, se verifique si el tipo es el mismo a lo interno de MPointer. De ser así, se guarde el valor en el puntero interno.
+         11) Yo como Usuario quiero que el operador & se sobrecargue y obtenga el valor guardado.
+         12) Yo como Administrador quiero tener un destructor que libere la memoria del pointer guardado internamente.
+         13) Yo como Administrador quiero que antes de usar MPointer, el programador inicial ice la clase singleton MPointerGC, y que esta se ejecute como un thread cada cierto tiempo.
+         14) Yo como Administrador quiero que cada vez que se llame al método New, se guarde la dirección de memoria de la instancia de MPointer dentro de la clase MPointerGC.
+         15) Yo como usuario quiero que MPointerGC tenga una lista enlazada donde guarde direcciones de memoria de los MPointer conocidos.
+         16) Yo como Usuario quiero que MPointerGC brinde a la instancia MPointer un id auto generado.
+         17) Yo como Administrador quiero que el destructor de MPointer llame a MPointerGC para indicar que la referencia se ha destruído.
+         18) Yo como Administrador quiero que cuando el conteo de referencias llegue a cero, el MPointerGC lo libere, para evitar memoryLeaks.
+         19) Yo como Usuario quiero que haya además un server, que al iniciar pase con parámetro la cantidad de bytes que debe reservar.
+         20) Yo como Administrador quiero que el server haga un único malloc y guarde la referencia al inicio de la memoria reservada.
+         21) Yo como Administrador quiero que el programador llame a MPointer_init pasando como parámetro el IP y puerto del servidor.
+         22) Yo como Usuario quiero que cuando el programador llama al método New, en lugar de hacer malloc para el dato, envié un mensaje al servidor solicitando memoria para almacenar el dato.
+         23) Yo com Usuario quiero que el servidor al recibir una solicitud de creación de memoria, utilice el mapa de memoria para encontrar un espacio en el heap y crear una nueva entrada en el mapa de memoria.
+         24) Yo como Administrador quiero que el programador al asignar un valor al MPointer, se envíe un mensaje al server indicando que salve el valor en memoria.
+         
+         
+    b.3) Distribución de historias de usuario por criticalidad:
+    b.4) Plan de Iteraciones:
+    b.5) Tareas de historias de usuario:
+    b.6) Asignación de tareas a miembros de equipo:
+> c) Diagrama de clases:
 
-**1) MPointer**
+> d) Descripción de las estructuras desarrolladas:
+
+  d.1) MPointer
 
 El MPointer es una estructura que emula a un puntero convencional con la diferencia de que tiene ciertos atributos como:
 
@@ -32,7 +67,7 @@ Contempla los siguientes métodos:
 * void operator =(MPointer<T>):método para sobreescribir la función del operador =.
 * void operator =(T):método para sobreescribir la función del operador =.
 
-**2) Linked List**
+  d.2) Linked List:
 
 Esta estructura es como su nombre lo indica una lista enlazada, la cual está compuesta por los siguientes atributos:
 
@@ -46,3 +81,7 @@ Cuenta con los siguientes métodos:
 * void remove(int index):remover un elemento de la lista, en el cual, su ID de elemento coincide con el parámetro int que se recibió.
 * T get(int index):retornar el elemento de la lista cuyo ID coincide con el parámetro de tipo int que se recibe.
 
+> e) Descripción de Algoritmos desarrollados:
+
+
+> f) Problemas desarrollados:

@@ -3,9 +3,10 @@
 El   proyecto   consiste   en   el   diseño   e   implementación   de   un   nuevo   tipo   de   dato   en   C++   denominado   MPointer.  MPointer   es   una   clase   template   (MPointer<T>)   que   encapsula   un   puntero.   Su   labor   consiste   en   crear   una  biblioteca   para   MPointer   que   pueda   ser   utilizada   por   cualquier   programador   para   el   desarrollo   de   una   aplicación en C++.
 
 > b) Planificación y administración del proyecto:
+
     b.1) Lista de Features:
     b.2) Historias de usuario:
-         1) Yo como Administrados quiero implementar clases que encapsulen el uso de punteros en C++
+         1) Yo como Administrador quiero implementar clases que encapsulen el uso de punteros en C++
          2) Yo como Usuario quiero un biblioteca MPointer que pueda ser usada por cualquier programador para                    desarrollar aplicaciones en C++.
          3) Yo como Usuario quiero que MPointer<T> tenga al menos un atributo de tipo T*
          4) Yo como Usuario quiero que el programador use la biblioteca de la siguiente manera: MPointer<int> myPtr = MPointer<int>::New();
@@ -67,7 +68,7 @@ Contempla los siguientes métodos:
 * void operator =(MPointer<T>):método para sobreescribir la función del operador =.
 * void operator =(T):método para sobreescribir la función del operador =.
 
-  d.2) Linked List:
+ d.2) Linked List:
 
 Esta estructura es como su nombre lo indica una lista enlazada, la cual está compuesta por los siguientes atributos:
 
@@ -83,5 +84,34 @@ Cuenta con los siguientes métodos:
 
 > e) Descripción de Algoritmos desarrollados:
 
+**Mapa_Memoria**
+
+La clase "Mapa_Memoria" es la encargada de manejar el alamacenmiento de objetos de tipo MPointer en el server. Su trabajo consiste en transformar las solicitudes que lleguen al servidor en referencias a memoria para su posterior uso, además del control de las distintas referencias a memoria.
+
+La clase Mapa_Memoria tiene los siguientes atributos y métodos:
+
+**Atributos**
+ * MPointer<T> *heap
+*  LinkedList< MPointer<T> *> *lista_memoria
+
+**Métodos**
+
+* Mapa_Memoria(int size_heap)
+* int reservar_memoria(int ID,int contador_direcciones,int A)
+* void asignar_dato(int ID,int dato)
+* T obtener_dato(int ID)
+* MPointer<T>* buscar_MPointer(int ID)
+
+Su funcionamiento es el siguiente:
+
+Cuando se levanta el server se ejecuta inmediatamente el método "Mapa_Memoria" el cual es el constructor de la clase,en este método lo que se hace es crear un objeto del tipo LinkedList y se le asigna al atributo lista_memoria, además el atributo heap apunta un malloc de un tamaño definido por el parámetro "size_heap" que se pasa al constructor.
+
+Cuando el servidor recibe una solicitud de crear un nuevo MPointer llama al método "reservar_memoria" el cual crea un nuevo MPointer,se le asigna un ID a este nuevo objeto,se apunta el nuevo MPointer a la primera dirección del heap,luego este MPointer es agregado a "lista_memoria" y finalmente se incrementa el número de dirección para que el próximo MPointer que se cree apunte a esta nueva dirección de memoria en el heap.
+
+Si el server recibe una solicitud para modificar la información de alguno de los MPointer se ejcuta el método "asignar_dato" el cual comienza a buscar en "lista_memoria" algún MPointer que tenga un ID que coincida con el ID pasado como parámetro al método,una vez encontrada dicha igualdad se procede a cambiar el dato del MPointer por el parámetro "dato" que se pasa a la función.
+
+Los métodos "obtener_dato" y "buscar_MPointer" a partir de un parámetro ID buscan el MPointer que contiene el atributo ID que coincida con este y retornan el dato del MPointer y el MPointer respectivamente. 
+
+En síntesis, la clase Mapa_Memoria lo que hace es formar una lista de MPointers y cada uno apunta a una dirección específica en el heap,esta dirección es administrada por el server y este lleva el control de las direcciones que se asignan para cada nuevo MPointer que apunta al heap.
 
 > f) Problemas desarrollados:

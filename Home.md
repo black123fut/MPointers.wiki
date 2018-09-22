@@ -5,6 +5,10 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
 > b) Planificación y administración del proyecto:
 
     b.1) Lista de Features:
+* Implementar clases que encapsulen el uso de punteros en C++:
+      a)Utilizada por:
+      b)Frecuencia:
+      c)Criticidad:
     b.2) Historias de usuario:
          1) Yo como Administrador quiero implementar clases que encapsulen el uso de punteros en C++
          2) Yo como Usuario quiero un biblioteca MPointer que pueda ser usada por cualquier programador para                    desarrollar aplicaciones en C++.

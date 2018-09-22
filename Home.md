@@ -12,84 +12,84 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
 
       b)Frecuencia: Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Alta
 *Yo como Usuario quiero un biblioteca MPointer que pueda ser usada por cualquier programador para                    desarrollar aplicaciones en C++:
 
       a)Utilizada por:Usuario
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Alta
 *Yo como Usuario quiero que MPointer<T> tenga al menos un atributo de tipo T
 
       a)Utilizada por:Usuario
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Alta
 *Yo como Usuario quiero que el programador use la biblioteca de la siguiente manera: MPointer<int> myPtr = MPointer<int>::New();
 
       a)Utilizada por:Usuario
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Media
 *Yo como Usuario quiero que el programador almacene el dato utilizando: *myPtr = 5.
 
       a)Utilizada por:Usuario
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Media
 *Yo como Usuario quiero que el programador obtenga el valor guardado en myPtr utilizando: int valor = &myPtr;
 
       a)Utilizada por:Usuario
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Media
 *Yo como Usuario quiero que el operador = verifique el tipo de los operándos:
 
       a)Utilizada por:Administrador
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Media
 *Yo como Usuario quiero que si ambos operandos son MPointer, copie el puntero y el id de MPointer dentro del GC
 
       a)Utilizada por:Administrador
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Media
 *Yo como Usuario quiero que si el operando de la derecha es de tipo distinto a MPointer, se verifique si el tipo es el mismo a lo interno de MPointer. De ser así, se guarde el valor en el puntero interno.
 
       a)Utilizada por:Administrador
 
       b)Frecuencia:Poco Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Media
 *Yo como Usuario quiero que el operador & se sobrecargue y obtenga el valor guardado.
 
       a)Utilizada por:Usuario
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Media
 *Yo como Administrador quiero que antes de usar MPointer, el programador inicialice la clase singleton MPointerGC, y que esta se ejecute como un thread cada cierto tiempo.
 
       a)Utilizada por:Administrador
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Alta
 *Yo como Administrador quiero que cada vez que se llame al método New, se guarde la dirección de memoria de la instancia de MPointer dentro de la clase MPointerGC.
 
       a)Utilizada por:Administrador
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Media
 * Yo como usuario quiero que MPointerGC tenga una lista enlazada donde guarde direcciones de memoria de los MPointer conocidos.
 
 
@@ -97,77 +97,70 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Alta
 *Yo como Usuario quiero que MPointerGC brinde a la instancia MPointer un id auto generado.
 
       a)Utilizada por:Usuario
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Media
 *Yo como Administrador quiero que el destructor de MPointer llame a MPointerGC para indicar que la referencia se ha destruído.
 
       a)Utilizada por:Administrador
 
       b)Frecuencia:Poco Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Media
 *Yo como Administrador quiero que cuando el conteo de referencias llegue a cero, el MPointerGC lo libere, para evitar memoryLeaks.
 
       a)Utilizada por:Administrador
 
       b)Frecuencia:Poco Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Media
 *Yo como Usuario quiero que haya además un server, que al iniciar pase con parámetro la cantidad de bytes que debe reservar.
 
       a)Utilizada por:Usuario
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Alta
 *Yo como Administrador quiero que el server haga un único malloc y guarde la referencia al inicio de la memoria reservada.
 
       a)Utilizada por:Administrador
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Alta
 *Yo como Administrador quiero que el programador llame a MPointer_init pasando como parámetro el IP y puerto del servidor.
 
       a)Utilizada por:Usuario
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
-*Implementar clases que encapsulen el uso de punteros en C++:
-
-      a)Utilizada por:Administrador
-
-      b)Frecuencia:Frecuente
-
-      c)Criticidad:
+      c)Criticidad:Media
 *Yo como Usuario quiero que cuando el programador llama al método New, en lugar de hacer malloc para el dato, envié un mensaje al servidor solicitando memoria para almacenar el dato.
 
       a)Utilizada por:Administrador
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Alta
 *Yo como Usuario quiero que el servidor al recibir una solicitud de creación de memoria, utilice el mapa de memoria para encontrar un espacio en el heap y crear una nueva entrada en el mapa de memoria.
 
       a)Utilizada por:Administrador
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Media
 *Yo como Administrador quiero que el programador al asignar un valor al MPointer, se envíe un mensaje al server indicando que salve el valor en memoria.
 
       a)Utilizada por:Usuario
 
       b)Frecuencia:Frecuente
 
-      c)Criticidad:
+      c)Criticidad:Media
 
 
 *Historias de usuario:

@@ -171,9 +171,13 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
 
 
 *Historias de usuario:
+
          1) Yo como Administrador quiero implementar clases que encapsulen el uso de punteros en C++
+
          2) Yo como Usuario quiero un biblioteca MPointer que pueda ser usada por cualquier programador para                    desarrollar aplicaciones en C++.
+
          3) Yo como Usuario quiero que MPointer<T> tenga al menos un atributo de tipo T*
+
          4) Yo como Usuario quiero que el programador use la biblioteca de la siguiente manera: MPointer<int> myPtr = MPointer<int>::New();
          5) Yo como Administrador quiero que al reservar memoria para MPointer, se reserve para almacenar un int.
          6) Yo como Usuario quiero que el programador almacene el dato utilizando: *myPtr = 5.

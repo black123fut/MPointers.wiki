@@ -226,7 +226,7 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
    Enviar un mensaje al server indicando que salve el valor en memoria. Usuario. Frecuente. Media. 5 horas.
 
 
-> b.5) Tareas de historias de usuario:
+> b.5) Tareas de historias de usuario: FALTA
  
 1.     Sebastián: 1) Yo como Administrador quiero implementar clases que encapsulen el uso de punteros en C++
          2) Yo como Usuario quiero un biblioteca MPointer que pueda ser usada por cualquier programador para                        desarrollar aplicaciones en C++.
@@ -260,7 +260,7 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
          24) Yo como Administrador quiero que el programador al asignar un valor al MPointer, se envíe un mensaje al server indicando que salve el valor en memoria.
 
 
-> c) Diagrama de clases:
+> c) Diagrama de clases:  FALTA
 
 > d) Descripción de las estructuras desarrolladas:
 

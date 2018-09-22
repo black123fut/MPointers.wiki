@@ -170,7 +170,7 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
       c)Criticidad:
 
 
-    b.2) Historias de usuario:
+*Historias de usuario:
          1) Yo como Administrador quiero implementar clases que encapsulen el uso de punteros en C++
          2) Yo como Usuario quiero un biblioteca MPointer que pueda ser usada por cualquier programador para                    desarrollar aplicaciones en C++.
          3) Yo como Usuario quiero que MPointer<T> tenga al menos un atributo de tipo T*

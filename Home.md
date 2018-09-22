@@ -191,10 +191,16 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
          24) Yo como Administrador quiero que el programador al asignar un valor al MPointer, se envíe un mensaje al server indicando que salve el valor en memoria.
          
          
-    b.3) Distribución de historias de usuario por criticalidad:
-    b.4) Plan de Iteraciones:
-    b.5) Tareas de historias de usuario:
-    b.6) Asignación de tareas a miembros de equipo:
+> b.3) Distribución de historias de usuario por criticalidad: Imagen
+> b.4) Plan de Iteraciones:
+
+Minimal System Span:
+   
+    Inicializar la clase Singleton MPointerGC, y que se ejecute como un thread. Administrador. Frecuente. Alta. 4 horas.
+   
+
+> b.5) Tareas de historias de usuario:
+> b.6) Asignación de tareas a miembros de equipo:
 > c) Diagrama de clases:
 
 > d) Descripción de las estructuras desarrolladas:

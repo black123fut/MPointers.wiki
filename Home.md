@@ -197,12 +197,34 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
 Minimal System Span:
    
    Inicializar la clase Singleton MPointerGC, y que se ejecute como un thread. Administrador. Frecuente. Alta. 4 horas.
+
    Implementar clases que encapsulen el uso de punteros. Administrador. Frecuente. Alta
+
    Guardarla dirección de memoria e la instancia de Pointer dentro de la clase MPointerGC. Administrador. Frecuente. Media.
+
    Liberación de memoria para evitar memoryLeaks. Admisnitrador. Poco Frecuente. Media
+
    Iniciar pasando como parámetro la cantidadd de bytes que debe reservar. Usuario. Frecuente. Alta
+
    Llamar a MPointer_init pasando como parámetro al IP y puerto del servidor. Usuario. Frecuente. Media
+
+
+Segundo Span:
    
+   Hacer un único malloc y guardar la referencia al inicio de la memoria reservada. Administrador. Frecuente. Alta
+
+   Utilizar el mapa de memoria para encontrar un espacio en el heap y crear una nueva entrada en el mapa de memoria. Administrador. Frecuente. Media.
+   
+   Enviar un mensaje al servidor solicitando memoria para almacenar el dato. Administrador. Frecuente. Alta
+
+Tercer Span:
+
+   Copiar el puntero y el id de Pointer dentro del GC. Administrador. Frecuente. Media
+
+   Verificar si el tipo de dato es el mismo a lo interno de MPointer. Administrador. Poco Frecuente. Media
+
+   Enviar un mensaje al server indicando que salve el valor en memoria. Usuario. Frecuente. Media.
+
 
 > b.5) Tareas de historias de usuario:
 > b.6) Asignación de tareas a miembros de equipo:

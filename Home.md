@@ -194,7 +194,7 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
 > b.3) Distribución de historias de usuario por criticalidad: Imagen
 > b.4) Plan de Iteraciones:
 
-Minimal System Span:
+> Minimal System Span:
    
    Inicializar la clase Singleton MPointerGC, y que se ejecute como un thread. Administrador. Frecuente. Alta. 4 horas.
 
@@ -209,7 +209,7 @@ Minimal System Span:
    Llamar a MPointer_init pasando como parámetro al IP y puerto del servidor. Usuario. Frecuente. Media
 
 
-Segundo Span:
+> Segundo Span:
    
    Hacer un único malloc y guardar la referencia al inicio de la memoria reservada. Administrador. Frecuente. Alta
 
@@ -217,7 +217,7 @@ Segundo Span:
    
    Enviar un mensaje al servidor solicitando memoria para almacenar el dato. Administrador. Frecuente. Alta
 
-Tercer Span:
+> Tercer Span:
 
    Copiar el puntero y el id de Pointer dentro del GC. Administrador. Frecuente. Media
 

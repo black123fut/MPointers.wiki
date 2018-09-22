@@ -198,32 +198,32 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
    
    Inicializar la clase Singleton MPointerGC, y que se ejecute como un thread. Administrador. Frecuente. Alta. 4 horas.
 
-   Implementar clases que encapsulen el uso de punteros. Administrador. Frecuente. Alta
+   Implementar clases que encapsulen el uso de punteros. Administrador. Frecuente. Alta. 3 horas.
 
-   Guardarla dirección de memoria e la instancia de Pointer dentro de la clase MPointerGC. Administrador. Frecuente. Media.
+   Guardarla dirección de memoria e la instancia de Pointer dentro de la clase MPointerGC. Administrador. Frecuente. Media.3 horas.
 
-   Liberación de memoria para evitar memoryLeaks. Admisnitrador. Poco Frecuente. Media
+   Liberación de memoria para evitar memoryLeaks. Admisnitrador. Poco Frecuente. Media. 5 horas.
 
-   Iniciar pasando como parámetro la cantidadd de bytes que debe reservar. Usuario. Frecuente. Alta
+   Iniciar pasando como parámetro la cantidadd de bytes que debe reservar. Usuario. Frecuente. Alta. 3 horas.
 
-   Llamar a MPointer_init pasando como parámetro al IP y puerto del servidor. Usuario. Frecuente. Media
+   Llamar a MPointer_init pasando como parámetro al IP y puerto del servidor. Usuario. Frecuente. Media. 5 horas.
 
 
 > Segundo Span:
    
-   Hacer un único malloc y guardar la referencia al inicio de la memoria reservada. Administrador. Frecuente. Alta
+   Hacer un único malloc y guardar la referencia al inicio de la memoria reservada. Administrador. Frecuente. Alta. 4 horas.
 
-   Utilizar el mapa de memoria para encontrar un espacio en el heap y crear una nueva entrada en el mapa de memoria. Administrador. Frecuente. Media.
+   Utilizar el mapa de memoria para encontrar un espacio en el heap y crear una nueva entrada en el mapa de memoria. Administrador. Frecuente. Media. 8 horas.
    
-   Enviar un mensaje al servidor solicitando memoria para almacenar el dato. Administrador. Frecuente. Alta
+   Enviar un mensaje al servidor solicitando memoria para almacenar el dato. Administrador. Frecuente. Alta. 5 horas. 5 horas.
 
 > Tercer Span:
 
-   Copiar el puntero y el id de Pointer dentro del GC. Administrador. Frecuente. Media
+   Copiar el puntero y el id de Pointer dentro del GC. Administrador. Frecuente. Media. 4 horas.
 
-   Verificar si el tipo de dato es el mismo a lo interno de MPointer. Administrador. Poco Frecuente. Media
+   Verificar si el tipo de dato es el mismo a lo interno de MPointer. Administrador. Poco Frecuente. Media. 5 horas.
 
-   Enviar un mensaje al server indicando que salve el valor en memoria. Usuario. Frecuente. Media.
+   Enviar un mensaje al server indicando que salve el valor en memoria. Usuario. Frecuente. Media. 5 horas.
 
 
 > b.5) Tareas de historias de usuario:

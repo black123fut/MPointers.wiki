@@ -4,8 +4,8 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
 
 > b) Planificación y administración del proyecto:
 
-    b.1) Lista de Features:
-* Implementar clases que encapsulen el uso de punteros en C++:
+   > b.1) Lista de Features:
+   ``Implementar clases que encapsulen el uso de punteros en C++:
       a)Utilizada por:
       b)Frecuencia:
       c)Criticidad:

@@ -191,7 +191,9 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
          24) Yo como Administrador quiero que el programador al asignar un valor al MPointer, se envíe un mensaje al server indicando que salve el valor en memoria.
          
          
-> b.3) Distribución de historias de usuario por criticalidad: Imagen
+> b.3) Distribución de historias de usuario por criticalidad:
+![](![](https://scontent-mia3-2.xx.fbcdn.net/v/t1.0-9/42482982_1553674518111305_8007106851327967232_o.jpg?_nc_cat=105&oh=e842c37a3cce692e5549e417c33333fe&oe=5C1576C1))
+
 > b.4) Plan de Iteraciones:
 
 > Minimal System Span:

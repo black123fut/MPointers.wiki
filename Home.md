@@ -228,7 +228,7 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
    Enviar un mensaje al server indicando que salve el valor en memoria. Usuario. Frecuente. Media. 5 horas.
 
 
-> b.5) Tareas de historias de usuario: FALTA
+> b.5) Tareas de historias de usuario:
  
 1.     Sebastián: 
          1) Yo como Administrador quiero implementar clases que encapsulen el uso de punteros en C++

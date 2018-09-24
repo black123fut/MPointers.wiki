@@ -228,36 +228,61 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
 
 > b.5) Tareas de historias de usuario: FALTA
  
-1.     Sebastián: 1) Yo como Administrador quiero implementar clases que encapsulen el uso de punteros en C++
-         2) Yo como Usuario quiero un biblioteca MPointer que pueda ser usada por cualquier programador para                        desarrollar aplicaciones en C++.
+1.     Sebastián: 
+         1) Yo como Administrador quiero implementar clases que encapsulen el uso de punteros en C++
+         + Para ello se crea la clase MPointer, la cual simula un puntero con ciertas características adicionales
+         2) Yo como Usuario quiero un biblioteca MPointer que pueda ser usada por cualquier programador para                   desarrollar aplicaciones en C++.
+         + Se crea clase MPointer a manera de biblioteca
          3) Yo como Usuario quiero que MPointer<T> tenga al menos un atributo de tipo T*
+         + En la clase MPointer<T> se incluye un atributo tipo T* que es un puntero a un dato, el dato de la clase
          4) Yo como Usuario quiero que el programador use la biblioteca de la siguiente manera: MPointer<int> myPtr = MPointer<int>::New();
+         + En lugar de utilizar el constructor de la clase para crear un objeto de esta, se llama a este método para crearlo
          5) Yo como Administrador quiero que al reservar memoria para MPointer, se reserve para almacenar un int.
+         + Una vez que se crea un objeto de tipo MPointer,primero se reserva la memoria para guardar lo necesario.
          6) Yo como Usuario quiero que el programador almacene el dato utilizando: *myPtr = 5.
+         + Para ello se sobrecarga el operador "=".
          7) Yo como Usuario quiero que el programador obtenga el valor guardado en myPtr utilizando: int valor = &myPtr;
-         8) Yo como Usuario quiero que el operador = verifique el tipo de los operándos.
+         + Para ello se sobrecarga el operador "&".
+         8) Yo como Usuario quiero que el operador = verifique el tipo de los operandos.
+         + Se sobrecarga el operador "=".
 
 2.     Isaac:
         
-         9) Yo como Usuario quiero que si ambos operandos son MPointer, cope el puntero y el id de MPointer dentro del GC.
+         9) Yo como Usuario quiero que si ambos operandos son MPointer,copie el puntero y el id de MPointer dentro delGC.
+         + Su usa una lista MPointerGC la cual almacena objetos de tipo MPointer.
          10) Yo como Usuario quiero que si el operando de la derecha es de tipo distinto a MPointer, se verifique si el tipo es el mismo a lo interno de MPointer. De ser así, se guarde el valor en el puntero interno.
+         + Para tal fin se sobrecarga el operando "=".
          11) Yo como Usuario quiero que el operador & se sobrecargue y obtenga el valor guardado.
+         + Se usa el método indicado para sobrecargar el operador "&" para retornar el valor guardado el cual es un valor al que apunta el MPointer en cuestión.
          12) Yo como Administrador quiero tener un destructor que libere la memoria del pointer guardado internamente.
-         13) Yo como Administrador quiero que antes de usar MPointer, el programador inicial ice la clase singleton MPointerGC, y que esta se ejecute como un thread cada cierto tiempo.
+         + Se utiliza el ~MPointer(). 
+         13) Yo como Administrador quiero que antes de usar MPointer, el programador inicialice la clase singleton MPointerGC, y que esta se ejecute como un thread cada cierto tiempo.
+         + Este singleton hace que solo sea posible una única instancia a la clase MPointerGC.
          14) Yo como Administrador quiero que cada vez que se llame al método New, se guarde la dirección de memoria de la instancia de MPointer dentro de la clase MPointerGC.
+         + Cada vez que se crea un nuevo MPointer con el método New,este internamente lo agrega en la lista de MPointer´s, MPointerGC.
          15) Yo como usuario quiero que MPointerGC tenga una lista enlazada donde guarde direcciones de memoria de los MPointer conocidos.
+         + El método New de MPointer se encarga de crear el objeto MPointer y agregarlo la lista MPointerGC.
          16) Yo como Usuario quiero que MPointerGC brinde a la instancia MPointer un id auto generado.
+         + Este ID corresponde a las posiciones que tomen los MPointer´s conforme entren a la lista.
 
 3.     Gabriel:
 
          17) Yo como Administrador quiero que el destructor de MPointer llame a MPointerGC para indicar que la referencia se ha destruído.
+         + El método ~MPointer() llama al método para remover de la clase MPointerGC para que elimine el objeoto MPointer indicado de la lista.
          18) Yo como Administrador quiero que cuando el conteo de referencias llegue a cero, el MPointerGC lo libere, para evitar memoryLeaks.
+         + El MPointerGC lleva el control del número de referencias de cada uno de los objetos que tiene alamacenados.
          19) Yo como Usuario quiero que haya además un server, que al iniciar pase con parámetro la cantidad de bytes que debe reservar.
+         + Una vez que se inicia el server se le pasa como parámetro la cantidad de bytes con los que se debe hacer el malloc para la memoria que se va a utilizar para los MPointers.
          20) Yo como Administrador quiero que el server haga un único malloc y guarde la referencia al inicio de la memoria reservada.
+         + Para ello se utiliza un atributo de tipo MPointer llamado "heap" el cual apunta al malloc  que se se crea cuando se inicia el server.
          21) Yo como Administrador quiero que el programador llame a MPointer_init pasando como parámetro el IP y puerto del servidor.
+         + Para establecer contacto con el server se llama al mismo con el IP y el número de puerto.
          22) Yo como Usuario quiero que cuando el programador llama al método New, en lugar de hacer malloc para el dato, envié un mensaje al servidor solicitando memoria para almacenar el dato.
+         + Una vez que se llama al método New de MPointer se envía un mensaje al server solicitando espacio en la memoria, se crea un objeto MPointer y se agrega a otro atributo de la clase "Mapa_Memoria" llamado "lista_memoria" y este MPointer se apunta a una dirección del espacio de memoria al cual apunta el "heap", determinada por una variable llamada "contador_direcciones" que se encuentra en el server.
          23) Yo com Usuario quiero que el servidor al recibir una solicitud de creación de memoria, utilice el mapa de memoria para encontrar un espacio en el heap y crear una nueva entrada en el mapa de memoria.
+         + Al recibir una solicitud de reserva de memoria se utiliza la variable "contador_direcciones" del server para verificar a que dirección de las contempladas por el heap apuntará el nuevo MPointer que se crea.
          24) Yo como Administrador quiero que el programador al asignar un valor al MPointer, se envíe un mensaje al server indicando que salve el valor en memoria.
+         + El server al recibir una petición de cambiar la infomación de alguno de los MPointer´s almacenados en el servidor se va a la "lista_memoria" busca el MPointer que coincida con el ID que se pasó como parámetro para la búsqueda y cuando se encuentre dicha coincidencia se va a la dirección a la cual apunta dicho MPointer y se cambia su valor por el nuevo valor que se pasó como parámetro.
 
 
 > c) Diagrama de clases:  FALTA

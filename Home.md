@@ -367,5 +367,6 @@ Los métodos "obtener_dato" y "buscar_MPointer" a partir de un parámetro ID bus
 En síntesis, la clase Mapa_Memoria lo que hace es formar una lista de MPointers y cada uno apunta a una dirección específica en el heap,esta dirección es administrada por el server y este lleva el control de las direcciones que se asignan para cada nuevo MPointer que apunta al heap.
 
 > f) Problemas desarrollados:
+
       a) Al principio al intentar compilar el programa se obtenia un error de arquitectura, esto se soluciono cambiando de sistema operativo porque al principio se estaba trabajando con MacOS y al usar Ubuntu no se volvio a presentar este problema.
       b) En unas ocasiones el IDE presentaba lag y al compilar el programa se obtenia que algunos metodos de los objetos ya no estaban declarados, para solucionar esto se metieron los .cpp de las clases MPointer y MPointerGC en un mismo .cpp para evitar que se referencien una a la otra si no que esten en un mismo archivo en que no haya que incluir una en la otra.

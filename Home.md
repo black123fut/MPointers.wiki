@@ -285,7 +285,8 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
          + El server al recibir una petición de cambiar la infomación de alguno de los MPointer´s almacenados en el servidor se va a la "lista_memoria" busca el MPointer que coincida con el ID que se pasó como parámetro para la búsqueda y cuando se encuentre dicha coincidencia se va a la dirección a la cual apunta dicho MPointer y se cambia su valor por el nuevo valor que se pasó como parámetro.
 
 
-> c) Diagrama de clases:  FALTA
+> c) Diagrama de clases: 
+![](https://scontent-mia3-2.xx.fbcdn.net/v/t1.0-9/42482982_1553674518111305_8007106851327967232_o.jpg?_nc_cat=105&oh=e842c37a3cce692e5549e417c33333fe&oe=5C1576C1)
 
 > d) Descripción de las estructuras desarrolladas:
 
@@ -365,5 +366,3 @@ En síntesis, la clase Mapa_Memoria lo que hace es formar una lista de MPointers
 
 > f) Problemas desarrollados:
 
-> g) Diagrama de clases:
-![](https://scontent-mia3-2.xx.fbcdn.net/v/t1.0-9/42482982_1553674518111305_8007106851327967232_o.jpg?_nc_cat=105&oh=e842c37a3cce692e5549e417c33333fe&oe=5C1576C1)

@@ -192,7 +192,7 @@ El   proyecto   consiste   en   el   diseño   e   implementación   de   un   n
          
          
 > b.3) Distribución de historias de usuario por criticalidad:
-![](https://scontent-mia3-2.xx.fbcdn.net/v/t1.0-9/42482982_1553674518111305_8007106851327967232_o.jpg?_nc_cat=105&oh=e842c37a3cce692e5549e417c33333fe&oe=5C1576C1)
+![](https://scontent-mia3-2.xx.fbcdn.net/v/t1.0-9/42376863_1553696324775791_3546385505971077120_o.jpg?_nc_cat=101&oh=1a7968a5cd96f75f35df3fb23a1dd8b2&oe=5C58C99B)
 
 > b.4) Plan de Iteraciones:
 

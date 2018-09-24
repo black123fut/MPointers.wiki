@@ -363,7 +363,5 @@ Los métodos "obtener_dato" y "buscar_MPointer" a partir de un parámetro ID bus
 
 En síntesis, la clase Mapa_Memoria lo que hace es formar una lista de MPointers y cada uno apunta a una dirección específica en el heap,esta dirección es administrada por el server y este lleva el control de las direcciones que se asignan para cada nuevo MPointer que apunta al heap.
 
-![](https://www.anipedia.net/imagenes/taxonomia-conejos.jpg)
-
 > f) Problemas desarrollados:
-
+![](https://www.facebook.com/photo.php?fbid=1553674514777972&set=a.1553674568111300&type=3&theater)

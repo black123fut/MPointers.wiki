@@ -1,4 +1,4 @@
- a) Descripción del problema:
+> a) Descripción del problema:
 
 El   proyecto   consiste   en   el   diseño   e   implementación   de   un   nuevo   tipo   de   dato   en   C++   denominado   MPointer.  MPointer   es   una   clase   template   (MPointer<T>)   que   encapsula   un   puntero.   Su   labor   consiste   en   crear   una  biblioteca   para   MPointer   que   pueda   ser   utilizada   por   cualquier   programador   para   el   desarrollo   de   una   aplicación en C++.
 
@@ -364,4 +364,6 @@ Los métodos "obtener_dato" y "buscar_MPointer" a partir de un parámetro ID bus
 En síntesis, la clase Mapa_Memoria lo que hace es formar una lista de MPointers y cada uno apunta a una dirección específica en el heap,esta dirección es administrada por el server y este lleva el control de las direcciones que se asignan para cada nuevo MPointer que apunta al heap.
 
 > f) Problemas desarrollados:
+
+> g) Diagrama de clases:
 ![](https://scontent-mia3-2.xx.fbcdn.net/v/t1.0-9/42482982_1553674518111305_8007106851327967232_o.jpg?_nc_cat=105&oh=e842c37a3cce692e5549e417c33333fe&oe=5C1576C1)
